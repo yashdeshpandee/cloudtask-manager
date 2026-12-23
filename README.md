@@ -88,8 +88,8 @@ npm run server & npm run loadtest
 The repo deploys to Vercel as-is: Vite builds the web app, and `api/index.js` runs the Express API as a serverless function.
 Set these environment variables in Vercel:
 
-- `JWT_SECRET`: a long random string
 - `DATABASE_URL`: a PostgreSQL connection string (for example Neon). Without it the API runs on an in-memory demo database that resets when the function restarts.
+- `JWT_SECRET` (optional): a long random string. If unset, the signing secret is derived from `DATABASE_URL`.
 
 ---
 

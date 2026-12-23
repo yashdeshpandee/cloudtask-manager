@@ -31,8 +31,21 @@ async function createPool() {
     const { Pool } = mem.adapters.createPg();
     pool = new Pool();
   }
-  await pool.query(schema);
-  await seed(pool);
+  if (process.env.DATABASE_URL) {
+    // Several serverless instances can cold-start at once: let only one create tables and seed.
+    const client = await pool.connect();
+    try {
+      await client.query('SELECT pg_advisory_lock(727001)');
+      await client.query(schema);
+      await seed(client);
+    } finally {
+      await client.query('SELECT pg_advisory_unlock(727001)').catch(() => {});
+      client.release();
+    }
+  } else {
+    await pool.query(schema);
+    await seed(pool);
+  }
   return pool;
 }
 

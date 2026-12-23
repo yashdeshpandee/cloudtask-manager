@@ -1,6 +1,14 @@
+import { createHash } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 
-const SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me';
+// Signing secret: JWT_SECRET if set. Otherwise it is derived from the private DATABASE_URL,
+// so every serverless instance shares the same secret without a separate variable.
+// The fixed fallback is only used by the in-memory local demo.
+const SECRET =
+  process.env.JWT_SECRET ||
+  (process.env.DATABASE_URL
+    ? createHash('sha256').update(`cloudtask-jwt|${process.env.DATABASE_URL}`).digest('hex')
+    : 'dev-only-secret-change-me');
 const EXPIRES_IN = '8h';
 
 export function signToken(user) {
