@@ -1,0 +1,33 @@
+{
+  "name": "cloudtask-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack task management app with JWT auth and role-based access control. React + Node.js/Express + PostgreSQL.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch server/local.js & vite",
+    "server": "node server/local.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "loadtest": "node scripts/loadtest.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "pg-mem": "^3.0.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "autocannon": "^8.0.0",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.5"
+  }
+}
